@@ -103,7 +103,7 @@ export default grammar({
         /\"(\s*\#*)*/, // this is a trick to avoid tree-sitter allowing comment between tokens, as string should be tokenize but powershell allow subexpression inside it...
         repeat(
           choice(
-            token.immediate(/[^\$\"`]+/),
+            token.immediate(prec(1, /[^\$\"`]+/)),
             $.variable,
             $.sub_expression,
             token.immediate(/\$(`.{1}|`\r?\n|[\s\\])/),
